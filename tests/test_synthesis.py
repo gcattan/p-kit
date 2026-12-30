@@ -12,11 +12,11 @@ GATES = {gate: (gate.J.copy(), gate.h.copy()) for gate in (ANDGate, FullAdder, O
 
 
 @pytest.fixture(autouse=True)
-def pristine_gates(monkeypatch):
+def pristine_gates():
     """Gates share their class arrays, which other tests edit in place."""
     for gate, (J, h) in GATES.items():
-        monkeypatch.setattr(gate, "J", J.copy())
-        monkeypatch.setattr(gate, "h", h.copy())
+        gate.J[...] = J
+        gate.h[...] = h
 
 
 def ground_states(J, h):
