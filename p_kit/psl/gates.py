@@ -68,6 +68,9 @@ class FullAdder:
         ]
     )
 
+    # No bias, unlike ANDGate and ORGate: every valid row satisfies
+    # input1 + input2 + carryin == sumout + 2 * carryout exactly, and J alone
+    # favours that. A bias like theirs makes off-by-one results equally likely.
     h = np.zeros((5, 1))
 
 
