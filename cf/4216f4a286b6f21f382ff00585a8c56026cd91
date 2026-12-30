@@ -1,0 +1,22 @@
+tests/test_core.py
+  s_37b76c00092935::t_f8da410cab5a24 4-5,30-66
+p_kit/solver/csd_solver.py
+  s_37b76c00092935::t_b9da052713ff01 130-131,133,138,285-288,291,299,302,305,310,314,317-319
+  s_37b76c00092935::t_f8da410cab5a24 300-301,329-330,344-345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf4216f4a286b6f21f382ff00585a8c56026cd91",
+  "prompts": {},
+  "sessions": {
+    "s_37b76c00092935": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3d745378-bfcd-479d-a59b-11e70d0f92e1",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Gregoire CATTAN <gregoire.cattan@ibm.com>"
+    }
+  }
+}
