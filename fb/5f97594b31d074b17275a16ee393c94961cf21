@@ -1,0 +1,21 @@
+p_kit/solver/gibbs_solver.py
+  s_7da8243d467f35::t_571fb4dcd4aff5 80-82
+tests/test_gibbs_solver.py
+  s_7da8243d467f35::t_f57ff404d9f968 138-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb5f97594b31d074b17275a16ee393c94961cf21",
+  "prompts": {},
+  "sessions": {
+    "s_7da8243d467f35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "46553862-2329-4558-886e-94fc4f44c36b",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Gregoire CATTAN <gregoire.cattan@ibm.com>"
+    }
+  }
+}
