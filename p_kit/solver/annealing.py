@@ -28,8 +28,8 @@ def execute(solver, circuit, annealing, n_shots, n_last_samples=50, n_jobs=-1):
     if seed is None:
         seeds = [None] * n_shots
     else:
-        states = np.random.SeedSequence(seed).generate_state(n_shots)
-        seeds = [int(s) for s in states]
+        rng = np.random.default_rng(seed)
+        seeds = [int(s) for s in rng.integers(2**63, size=n_shots)]
 
     samples = Parallel(n_jobs=n_jobs)(delayed(job)(s) for s in seeds)
     return np.array(samples).reshape((n_shots * n_last_samples, circuit.n_pbits))
