@@ -77,7 +77,9 @@ class GibbsSolver(Solver):
                 for idx in backend.permutation(self._generator, n_pbits):
                     p = 1 / (1 + xp.exp(-2 * a * field[:, idx]))
                     u = self.random(n_shots)
-                    new = xp.where(u < p, 1.0, -1.0)
+                    # Cast via the backend: where(cond, 1.0, -1.0) would use
+                    # Torch's default dtype instead of the backend's.
+                    new = 2 * backend.asarray(u < p) - 1
                     delta = new - m[:, idx]
                     m[:, idx] = new
                     # J is symmetric, so column idx == row idx; flipping p-bit

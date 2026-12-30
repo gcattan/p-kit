@@ -135,7 +135,8 @@ def _torch_backend(dtype_name):
     return TorchBackend(device="cpu", dtype=getattr(torch, dtype_name))
 
 
-@pytest.fixture(params=["default_permutation", "float32", "float64"])
+@pytest.fixture(
+    params=["default_permutation", "float16", "float32", "float64"])
 def backend(request):
     if request.param == "default_permutation":
         return _NoPermutationBackend()
