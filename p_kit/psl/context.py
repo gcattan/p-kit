@@ -37,7 +37,7 @@ class ModuleContext:
 
         shared = defaultdict(list)
         for port in ports:
-            for other, strategy in port._connections.items():
+            for other, strategy in port._connections:
                 if isinstance(strategy, NoCopyConnection):
                     shared[port].append(other)
                     shared[other].append(port)
@@ -141,7 +141,7 @@ class ModuleContext:
         """Process connections between instances."""
         for instance in self.instances:
             for port in self.get_circuit_ports(instance):
-                for other_port, strategy in port._connections.items():
+                for other_port, strategy in port._connections:
                     if other_port.global_index is None:
                         continue
                     if port.global_index == other_port.global_index:

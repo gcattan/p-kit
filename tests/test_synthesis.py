@@ -1,6 +1,8 @@
 """Check synthesized circuits against the logic they are meant to encode."""
 
+import copy
 import itertools
+import pickle
 
 import numpy as np
 import pytest
@@ -126,6 +128,65 @@ def test_copy_fan_out_keeps_every_connection():
     assert J[out, circuit.load1.input1.global_index] == 1.0
     assert J[out, circuit.load2.input1.global_index] == 0.5
     assert_formats_agree(circuit)
+
+
+def test_reconnecting_replaces_the_earlier_connection():
+    def setup(self):
+        self.gate1 = ANDGate()
+        self.gate2 = ANDGate()
+        for weight in (1.0, 0.5):
+            self.gate1.output.connect(
+                self.gate2.input1, psl.WeightedCopyConnection(weight=weight)
+            )
+
+    circuit = build(setup)
+    J, _ = circuit.synthesize(format="dense")
+    i = circuit.gate1.output.global_index
+    j = circuit.gate2.input1.global_index
+    assert J[i, j] == J[j, i] == 0.5
+
+
+@psl.pcircuit(n_pbits=2)
+class Wire:
+    """Picklable by name, unlike the gates, whose class is wrapped."""
+
+    left = psl.Port("left")
+    right = psl.Port("right")
+
+
+Wire.__qualname__ = "Wire"
+Wire.__module__ = __name__
+
+
+def connect_cycle(gate1, gate2, out, in1, in2):
+    """gate1.out -> gate2.in1 and gate2.in2 -> gate1.out."""
+    source = getattr(gate1, out)
+    source.connect(getattr(gate2, in1), psl.NoCopyConnection)
+    getattr(gate2, in2).connect(source, psl.NoCopyConnection)
+
+
+def test_deepcopy_of_cyclic_connections():
+    def setup(self):
+        self.gate1 = ANDGate()
+        self.gate2 = ANDGate()
+        connect_cycle(self.gate1, self.gate2, "output", "input1", "input2")
+
+    circuit = build(setup)
+    J, h = circuit.synthesize(format="dense")
+    J_copy, h_copy = copy.deepcopy(circuit).synthesize(format="dense")
+    assert np.array_equal(J, J_copy)
+    assert np.array_equal(h, h_copy)
+
+
+def test_pickle_of_cyclic_connections():
+    wire1, wire2 = Wire(), Wire()
+    connect_cycle(wire1, wire2, "right", "left", "right")
+
+    restored = pickle.loads(pickle.dumps(wire1))
+    (target, strategy), = restored.right._connections
+    assert target.name == "left"
+    assert isinstance(strategy, psl.NoCopyConnection)
+    assert target.circuit.right._connections[0][0] is restored.right
 
 
 def test_sparse_copy_from_port_without_couplings():

@@ -115,7 +115,7 @@ class Port:
         circuit (Any): Reference to the parent circuit
         index (int): Local index within the parent circuit
         global_index (int): Global index in the synthesized system
-        _connections (Dict): Connection information to other ports
+        _connections (List): (port, strategy) pairs, one per connected port
 
     Example:
         >>> port1 = Port("input1")
@@ -128,7 +128,9 @@ class Port:
     index: int = None
     global_index: int = None
     width: int = 1
-    _connections: Dict = field(default_factory=dict)
+    # Not a dict keyed by port: copying or unpickling a cycle of connections would
+    # hash a port before its attributes are restored.
+    _connections: List = field(default_factory=list)
 
     @property
     def global_indices(self) -> List[int]:
@@ -183,6 +185,8 @@ class Port:
         if isinstance(strategy, type):
             strategy = strategy()
 
-        self._connections[other_port] = strategy
+        self._connections = [
+            (port, s) for port, s in self._connections if port != other_port
+        ] + [(other_port, strategy)]
         self._connection_strategy = strategy
         self._connected_port = other_port
