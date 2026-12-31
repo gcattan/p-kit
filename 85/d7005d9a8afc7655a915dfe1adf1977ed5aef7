@@ -1,0 +1,23 @@
+p_kit/psl/context.py
+  s_37b76c00092935::t_e338b6b20c783f 279-302,305-307,413,492-494
+p_kit/psl/port.py
+  s_37b76c00092935::t_4fbcd466093513 11-14,99-103,192,215-216,241,246,250-252,262-266
+tests/test_synthesis.py
+  s_37b76c00092935::t_934d8c42f6c6eb 1312-1454
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85d7005d9a8afc7655a915dfe1adf1977ed5aef7",
+  "prompts": {},
+  "sessions": {
+    "s_37b76c00092935": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3d745378-bfcd-479d-a59b-11e70d0f92e1",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Gregoire CATTAN <gregoire.cattan@ibm.com>"
+    }
+  }
+}
