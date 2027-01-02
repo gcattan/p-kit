@@ -1,0 +1,21 @@
+tests/test_annealing.py
+  s_9878c0c74dba1e::t_ffa5591bc1cbce 7,64-77
+p_kit/solver/annealing.py
+  s_9878c0c74dba1e::t_4b17f1d07eb602 16-26,35,41-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "afdb9d05c3dfbb1bba5cb085b45d21d6bd269a17",
+  "prompts": {},
+  "sessions": {
+    "s_9878c0c74dba1e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2d72c-200d-7f62-8aba-66532b1e50b4",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Gregoire CATTAN <gregoire.cattan@ibm.com>"
+    }
+  }
+}
